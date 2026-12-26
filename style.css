@@ -1,0 +1,137 @@
+/* Neutral grey: the surround editors judge colour against. The films bring all the colour. */
+@font-face {
+  font-family: Archivo;
+  src: url(fonts/archivo.woff2) format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+:root {
+  --ground: #8e8e8e;
+  --ink: #0c0c0c;
+  --rest: #3a3a3a;
+  --line: #7d7d7d;
+  --gap: clamp(8px, 0.8vw, 14px);
+  --edge: clamp(16px, 2.2vw, 40px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--ground); color: var(--ink); -webkit-text-size-adjust: 100%; }
+body { font: 400 1.0625rem/1.5 Archivo, "Segoe UI", sans-serif; min-height: 100svh; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+video { display: block; width: 100%; height: 100%; object-fit: cover; background: #111; }
+
+/* One attribute on <html> decides the shape of everything. */
+[data-shape="wide"] .upright, [data-shape="upright"] .wide { display: none; }
+
+/* The words take the shape they name. */
+.switch { white-space: nowrap; }
+.switch button {
+  font: inherit; color: var(--rest); background: none; border: 0; padding: 0; cursor: pointer;
+  text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.12em;
+  transition: color 160ms;
+}
+.switch button + button { margin-left: 0.28em; }
+.switch button:hover { color: var(--ink); }
+.switch [data-set="wide"] { font-stretch: 125%; }
+.switch [data-set="upright"] { font-stretch: 62%; }
+.switch [aria-pressed="true"] { color: #fff; text-decoration: none; cursor: default; }
+.switch [aria-pressed="true"]:hover { color: #fff; }
+
+/* Front page */
+.home { display: flex; flex-direction: column; padding: clamp(14px, 1.6vw, 26px) var(--edge); gap: clamp(14px, 1.6vw, 24px); }
+.home header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 40px; }
+.home h1 { font-size: clamp(2.6rem, 7.2vw, 7.5rem); font-weight: 700; line-height: 0.92; letter-spacing: -0.035em; }
+.home header p { max-width: 33ch; padding-bottom: 0.5em; }
+.wall { list-style: none; padding: 0; display: grid; gap: var(--gap); }
+.tile a { display: block; text-decoration: none; }
+.tile .frame { display: block; overflow: hidden; aspect-ratio: 16 / 9; }
+.tile .label { display: block; padding: 6px 0 4px; font-size: 0.9375rem; line-height: 1.35; }
+.tile .label b { font-weight: 650; }
+.tile .label span { white-space: nowrap; }
+.tile a:hover .label b, .tile a:focus-visible .label b { text-decoration: underline; text-underline-offset: 0.2em; }
+[data-shape="wide"] .wall { grid-template-columns: repeat(3, 1fr); }
+[data-shape="upright"] .wall { grid-template-columns: repeat(5, 1fr); }
+[data-shape="upright"] .tile .frame { aspect-ratio: 9 / 16; }
+[data-shape="upright"] .wide-only { display: none; }
+
+footer { font-size: 0.9375rem; }
+.home footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 40px; }
+.home footer p { max-width: 74ch; }
+.pause {
+  font: inherit; font-weight: 600; color: var(--ground); background: var(--ink); border: 0; border-radius: 3px;
+  padding: 9px 14px; cursor: pointer; min-width: 9.6em;
+}
+.pause:hover { background: #2b2b2b; }
+
+/* Film page */
+.film nav { display: flex; justify-content: space-between; gap: 20px; padding: 14px var(--edge); }
+.film nav { align-items: baseline; }
+.film nav a { padding: 6px 0; flex: 1; }
+.film nav a:last-child { text-align: right; }
+.film nav .switch { font-size: 1.5rem; font-weight: 650; letter-spacing: -0.01em; }
+.film main { padding: 0 var(--edge); }
+.stage { display: grid; justify-items: center; }
+.stage .frame { --w: min(100%, calc((100svh - 150px) * 16 / 9)); width: var(--w); aspect-ratio: 16 / 9; }
+.stage video { object-fit: contain; }
+.about { max-width: 1240px; margin: 0 auto; padding: 22px 0 0; display: grid; grid-template-columns: 1.1fr 1fr; gap: 6px 56px; align-content: start; }
+.about h1 { font-size: clamp(2rem, 4.4vw, 4rem); font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
+.about .kind { grid-column: 1; }
+.about .lead, .about ul, .about ul + p { grid-column: 2; }
+.about .lead { grid-row: 1 / span 2; font-size: 1.3rem; line-height: 1.4; text-wrap: pretty; }
+.about ul { grid-row: 3 / span 2; padding: 10px 0 0 1.1em; }
+.about li { margin-bottom: 0.45em; }
+.about li::marker { color: var(--rest); }
+.before, details, .film footer { max-width: 1240px; margin: 56px auto 0; width: calc(100% - 2 * var(--edge)); }
+.before h2 { font-size: 1.3rem; font-weight: 650; line-height: 1.3; margin-bottom: 12px; }
+.before video { aspect-ratio: 16 / 9; height: auto; }
+details { border-top: 1px solid var(--line); padding-top: 14px; }
+summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+details p { max-width: 65ch; margin-top: 0.6em; }
+.film footer { border-top: 1px solid var(--line); padding: 16px 0 40px; display: grid; gap: 8px; justify-items: start; }
+.film footer p { max-width: 74ch; }
+
+/* An upright film stands beside its text on a big screen. */
+@media (min-width: 900px) {
+  [data-shape="upright"] .film main { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(32px, 5vw, 88px); max-width: 1320px; margin: 0 auto; }
+  [data-shape="upright"] .stage .frame { width: auto; height: min(calc(100svh - 100px), 960px); aspect-ratio: 9 / 16; }
+  [data-shape="upright"] .about { display: block; padding: 0; max-width: 34rem; align-self: center; margin: 0; }
+  [data-shape="upright"] .about > * + * { margin-top: 16px; }
+}
+@media (max-width: 899px) {
+  .about { display: block; }
+  .about > * + * { margin-top: 14px; }
+  [data-shape="upright"] .stage .frame { width: min(100%, calc((100svh - 130px) * 9 / 16)); aspect-ratio: 9 / 16; }
+  [data-shape="wide"] .wall { grid-template-columns: repeat(2, 1fr); }
+  [data-shape="upright"] .wall { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 640px) {
+  .home h1 { font-size: 15.2vw; }
+  .switch { display: block; }
+  .film nav .switch { display: inline; font-size: 1.3rem; }
+  .film nav { gap: 10px; padding-block: 10px; }
+  .next-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  [data-shape="wide"] .wall { grid-template-columns: 1fr; }
+  [data-shape="upright"] .wall { grid-template-columns: repeat(2, 1fr); }
+  [data-shape="upright"] .tile:first-child { grid-column: 1 / -1; }
+  .film main { padding: 0; }
+  .about { padding: 18px var(--edge) 0; }
+}
+
+/* The change of shape: every film grows into its new frame, one just after another. */
+@view-transition { navigation: auto; }
+::view-transition-group(*) { animation-duration: 620ms; animation-timing-function: var(--ease); }
+::view-transition-old(*), ::view-transition-new(*) { height: 100%; width: 100%; object-fit: cover; overflow: clip; animation-duration: 420ms; }
+::view-transition-old(root), ::view-transition-new(root) { object-fit: none; object-position: top; animation-duration: 260ms; }
+::view-transition-group(property) { animation-delay: 40ms; }
+::view-transition-group(travel) { animation-delay: 80ms; }
+::view-transition-group(app-advert) { animation-delay: 120ms; }
+::view-transition-group(walkthrough) { animation-delay: 160ms; }
+::view-transition-group(*) { animation-fill-mode: both; }
+@media (prefers-reduced-motion: reduce) {
+  :root:not(.full-motion)::view-transition-group(*),
+  :root:not(.full-motion)::view-transition-old(*),
+  :root:not(.full-motion)::view-transition-new(*) { animation: none; }
+}

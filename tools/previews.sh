@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Short silent previews for the front page, poster stills and share pictures.
+set -e
+cd "$(dirname "$0")/.."
+ff(){ ffmpeg -v error -y -threads 4 "$@"; }
+one(){ # film shape loopstart posterAt size
+  ff -ss $3 -t 6 -i media/$1-$2.mp4 -an -vf "scale=$5,fps=30" -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart loops/$1-$2.mp4
+  ff -i loops/$1-$2.mp4 -frames:v 1 -q:v 4 loops/$1-$2.jpg
+  local big=1600:-2; [ $2 = upright ] && big=900:-2
+  ff -ss $4 -i media/$1-$2.mp4 -frames:v 1 -vf scale=$big -q:v 4 posters/$1-$2.jpg
+}
+for a in "sports 0 17.2" "property 8.5 1.2" "travel 20.2 29" "app-advert 15.5 19.4" ; do set -- $a
+  one $1 wide $2 $3 768:432 & one $1 upright $2 $3 432:768 & wait
+done
+one app-dashboard wide 17 26 768:432 &
+one walkthrough wide 10 41 768:432 &
+one walkthrough upright 1 11 432:768 &
+wait
+for f in sports property travel app-advert app-dashboard walkthrough; do
+  ff -i posters/$f-wide.jpg -vf "scale=1200:675,crop=1200:630" -q:v 3 posters/$f-share.jpg
+done
