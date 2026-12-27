@@ -15,9 +15,10 @@ for a in "sports 0 17.2" "property 8.5 1.2" "travel 20.2 29" "app-advert 15.5 19
 done
 one app-dashboard wide 17 26 768:432 &
 one finance wide 2 5.1 768:432 &
+one app-explainer wide 24.6 28.3 768:432 &
 one walkthrough wide 10 41 768:432 &
 one walkthrough upright 1 11 432:768 &
 wait
-for f in sports property travel app-advert app-dashboard walkthrough finance; do
+for f in sports property travel app-advert app-dashboard walkthrough finance app-explainer; do
   ff -i posters/$f-wide.jpg -vf "scale=1200:675,crop=1200:630" -q:v 3 posters/$f-share.jpg
 done

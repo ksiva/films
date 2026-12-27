@@ -134,6 +134,22 @@ FILMS = [
         "honest": "This is my own sample, not a client job, and it is not tax advice. The pictures are drawn with computer code. The voice and music are made with AI.",
         "credits": 'Sources: <a href="https://www.irs.gov/newsroom/filing-season-statistics-for-week-ending-oct-16-2026">IRS refund figures, 2026</a>, <a href="https://www.irs.gov/pub/irs-pdf/p505.pdf">IRS Publication 505</a>, <a href="https://www.irs.gov/payments/quarterly-interest-rates">IRS interest rates</a>. Sound effects from Pixabay.',
     },
+    {
+        "id": "app-explainer",
+        "title": "Who has the key?",
+        "kind": "App explainer with characters",
+        "length": "43 seconds",
+        "upright": None,
+        "lead": "A family shares the care of one parent, and on Thursday everyone thought somebody else had the key. An app puts that right.",
+        "notes": [
+            "Follow the yellow key. Where it is, the room is lit, and when nobody has it, the picture goes dark.",
+            "The app is shown in three steps: add your people, share out the week, pass the key.",
+            "The 63 million figure is real, and its source is on screen.",
+        ],
+        "captions": True,
+        "honest": "Sparekin is a made-up app and my own sample, not a client job. The people's heads, the voice and the music are made with AI. The rest is drawn with computer code.",
+        "credits": 'Source: <a href="https://www.aarp.org/press/releases/2025-07-24-new-report-reveals-crisis-point-for-americas-63-million-family-caregivers.html">AARP and National Alliance for Caregiving, 2025</a>. Sound effects from Pixabay.',
+    },
 ]
 
 
@@ -206,7 +222,7 @@ def index() -> str:
 </main>
 <footer>
 <button type="button" class="pause" aria-pressed="false">Pause previews</button>
-<p>All seven are my own samples. Three are edited from open-licence footage, four I built from scratch. The music is made with AI, and so are the voices.</p>
+<p>All eight are my own samples. Three are edited from open-licence footage, five I built from scratch. The music is made with AI, and so are the voices and some of the drawn faces.</p>
 <a href="https://ksiva.github.io/portfolio/">More of my work</a>
 </footer>
 </body>
