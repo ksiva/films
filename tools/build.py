@@ -118,6 +118,22 @@ FILMS = [
         "honest": "Dormerly is a working page I built for this film. The company, customers and storm are made up. It is my own sample, not a client job. The voice and music are made with AI.",
         "credits": 'The streets are real: map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, OpenMapTiles, OpenFreeMap. Sound effects from Pixabay.',
     },
+    {
+        "id": "finance",
+        "title": "Free money?",
+        "kind": "Drawn finance explainer",
+        "length": "31 seconds",
+        "upright": None,
+        "lead": "The average US tax refund looks like a gift. Check the tag, and it is from you.",
+        "notes": [
+            "One gift box carries the whole idea, from the first second to the last.",
+            "The numbers come from the IRS; the monthly one is the refund divided by twelve. The yellow marker follows the voice across a real IRS page.",
+            "The drawings change on the words, so the picture and the voice make the same point.",
+        ],
+        "captions": True,
+        "honest": "This is my own sample, not a client job, and it is not tax advice. The pictures are drawn with computer code. The voice and music are made with AI.",
+        "credits": 'Sources: <a href="https://www.irs.gov/newsroom/filing-season-statistics-for-week-ending-oct-16-2026">IRS refund figures, 2026</a>, <a href="https://www.irs.gov/pub/irs-pdf/p505.pdf">IRS Publication 505</a>, <a href="https://www.irs.gov/payments/quarterly-interest-rates">IRS interest rates</a>. Sound effects from Pixabay.',
+    },
 ]
 
 
@@ -175,7 +191,7 @@ def tile(film: dict) -> str:
 
 def index() -> str:
     tiles = "\n".join(tile(film) for film in FILMS)
-    text = "Short films for sport, property, travel, apps and software, each cut wide and upright."
+    text = "Short films for sport, property, travel, apps, software and money, most of them cut wide and upright."
     return (
         head("Siva Kumar, short films", text, "", "sports", "")
         + f"""<body class="home">
@@ -190,7 +206,7 @@ def index() -> str:
 </main>
 <footer>
 <button type="button" class="pause" aria-pressed="false">Pause previews</button>
-<p>All six are my own samples. Three are edited from open-licence footage, three I built from scratch. The music is made with AI, and so are the voices.</p>
+<p>All seven are my own samples. Three are edited from open-licence footage, four I built from scratch. The music is made with AI, and so are the voices.</p>
 <a href="https://ksiva.github.io/portfolio/">More of my work</a>
 </footer>
 </body>

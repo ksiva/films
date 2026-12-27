@@ -52,7 +52,10 @@ video { display: block; width: 100%; height: 100%; object-fit: cover; background
 .tile .label b { font-weight: 650; }
 .tile .label span { white-space: nowrap; }
 .tile a:hover .label b, .tile a:focus-visible .label b { text-decoration: underline; text-underline-offset: 0.2em; }
-[data-shape="wide"] .wall { grid-template-columns: repeat(3, 1fr); }
+/* Seven films: three large, then four. */
+[data-shape="wide"] .wall { grid-template-columns: repeat(12, 1fr); }
+[data-shape="wide"] .tile { grid-column: span 3; }
+[data-shape="wide"] .tile:nth-child(-n + 3) { grid-column: span 4; }
 [data-shape="upright"] .wall { grid-template-columns: repeat(5, 1fr); }
 [data-shape="upright"] .tile .frame { aspect-ratio: 9 / 16; }
 [data-shape="upright"] .wide-only { display: none; }
@@ -105,6 +108,8 @@ details p { max-width: 65ch; margin-top: 0.6em; }
   .about > * + * { margin-top: 14px; }
   [data-shape="upright"] .stage .frame { width: min(100%, calc((100svh - 130px) * 9 / 16)); aspect-ratio: 9 / 16; }
   [data-shape="wide"] .wall { grid-template-columns: repeat(2, 1fr); }
+  [data-shape="wide"] .tile:nth-child(n) { grid-column: auto; }
+  [data-shape="wide"] .tile:first-child { grid-column: 1 / -1; }
   [data-shape="upright"] .wall { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 640px) {
