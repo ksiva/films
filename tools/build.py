@@ -11,6 +11,21 @@ MADE_UP = "The company in it is made up. It is my own sample, not a client job."
 
 FILMS = [
     {
+        "id": "dinner-app",
+        "title": "Dinner at 7:30",
+        "kind": "App film",
+        "length": "20 seconds",
+        "upright": None,
+        "lead": "Four dishes finish at four different times and go cold. Type when you want to eat, and each dish gets its own start time.",
+        "notes": [
+            "I planned the sound first. It drops away one minute before dinner, then all four plates land together.",
+            "Each dish keeps its own colour from the plate to the timeline.",
+            "Every start time on screen adds up to 7:30.",
+        ],
+        "honest": "Halfseven is a made-up app and my own sample, not a client job. The music and the pictures of the food and the fork are made with AI. The rest is drawn with computer code.",
+        "credits": "Sound effects from Pixabay and Sonniss.",
+    },
+    {
         "id": "sports",
         "title": "Four shots, four goals",
         "kind": "Sports highlights",
@@ -241,7 +256,7 @@ def index() -> str:
 </main>
 <footer>
 <button type="button" class="pause" aria-pressed="false">Pause previews</button>
-<p>All nine are my own samples. Three are edited from open-licence footage, six I built from scratch. The music is made with AI, and so are the voices and some of the drawn faces.</p>
+<p>All ten are my own samples. Three are edited from open-licence footage, seven I built from scratch. The music is made with AI, and so are the voices, some of the drawn faces and the dinner in the app film.</p>
 <a href="https://ksiva.github.io/portfolio/">More of my work</a>
 </footer>
 </body>

@@ -52,8 +52,14 @@ video { display: block; width: 100%; height: 100%; object-fit: cover; background
 .tile .label b { font-weight: 650; }
 .tile .label span { white-space: nowrap; }
 .tile a:hover .label b, .tile a:focus-visible .label b { text-decoration: underline; text-underline-offset: 0.2em; }
-/* Nine films: three rows of three. */
-[data-shape="wide"] .wall { grid-template-columns: repeat(3, 1fr); }
+/* Ten films: two large ones and eight small ones fill four rows of four. */
+[data-shape="wide"] .wall { grid-template-columns: repeat(4, 1fr); }
+@media (min-width: 900px) {
+  [data-shape="wide"] .tile:first-child { grid-area: 1 / 1 / 3 / 3; }
+  [data-shape="wide"] .tile:last-child { grid-area: 3 / 3 / 5 / 5; }
+  [data-shape="wide"] :is(.tile:first-child, .tile:last-child) a { display: flex; flex-direction: column; height: 100%; }
+  [data-shape="wide"] :is(.tile:first-child, .tile:last-child) .frame { flex: 1; min-height: 0; aspect-ratio: auto; }
+}
 [data-shape="upright"] .wall { grid-template-columns: repeat(6, 1fr); }
 [data-shape="upright"] .tile .frame { aspect-ratio: 9 / 16; }
 [data-shape="upright"] .wide-only { display: none; }
@@ -106,7 +112,6 @@ details p { max-width: 65ch; margin-top: 0.6em; }
   .about > * + * { margin-top: 14px; }
   [data-shape="upright"] .stage .frame { width: min(100%, calc((100svh - 130px) * 9 / 16)); aspect-ratio: 9 / 16; }
   [data-shape="wide"] .wall { grid-template-columns: repeat(2, 1fr); }
-  [data-shape="wide"] .tile:first-child { grid-column: 1 / -1; }
   [data-shape="upright"] .wall { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 640px) {
@@ -117,7 +122,6 @@ details p { max-width: 65ch; margin-top: 0.6em; }
   .next-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   [data-shape="wide"] .wall { grid-template-columns: 1fr; }
   [data-shape="upright"] .wall { grid-template-columns: repeat(2, 1fr); }
-  [data-shape="upright"] .tile:first-child { grid-column: 1 / -1; }
   .film main { padding: 0; }
   .about { padding: 18px var(--edge) 0; }
 }
