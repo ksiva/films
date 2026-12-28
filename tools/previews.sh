@@ -17,6 +17,7 @@ one app-dashboard wide 17 26 768:432 &
 one finance wide 2 5.1 768:432 &
 one app-explainer wide 24.6 28.3 768:432 &
 one dental wide 13.6 14.9 768:432 &
+one dental upright 13.6 14.9 432:768 &
 one walkthrough wide 10 41 768:432 &
 one walkthrough upright 1 11 432:768 &
 wait

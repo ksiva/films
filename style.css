@@ -54,7 +54,7 @@ video { display: block; width: 100%; height: 100%; object-fit: cover; background
 .tile a:hover .label b, .tile a:focus-visible .label b { text-decoration: underline; text-underline-offset: 0.2em; }
 /* Nine films: three rows of three. */
 [data-shape="wide"] .wall { grid-template-columns: repeat(3, 1fr); }
-[data-shape="upright"] .wall { grid-template-columns: repeat(5, 1fr); }
+[data-shape="upright"] .wall { grid-template-columns: repeat(6, 1fr); }
 [data-shape="upright"] .tile .frame { aspect-ratio: 9 / 16; }
 [data-shape="upright"] .wide-only { display: none; }
 

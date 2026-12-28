@@ -18,13 +18,15 @@
 <script src="../shape.js"></script>
 <script src="../page.js" defer></script>
 </head>
-<body class="film" data-only="wide">
-<nav><a href="../">All films</a><a href="../sports/">Next<span class="next-name">: sports highlights</span></a></nav>
+<body class="film">
+<nav><a href="../">All films</a><span class="switch" role="group" aria-label="Shape of the films">
+<button type="button" data-set="wide" aria-pressed="true">wide</button><button type="button" data-set="upright" aria-pressed="false">upright</button>
+</span><a href="../sports/">Next<span class="next-name">: sports highlights</span></a></nav>
 <main>
-<div class="stage"><div class="frame" style="view-transition-name:dental"><video class="wide" controls playsinline preload="metadata" poster="../posters/dental-wide.jpg" src="../media/dental-wide.mp4" aria-label="The new tooth, wide cut"></video></div></div>
+<div class="stage"><div class="frame" style="view-transition-name:dental"><video class="wide" controls playsinline preload="metadata" poster="../posters/dental-wide.jpg" src="../media/dental-wide.mp4" aria-label="The new tooth, wide cut"></video><video class="upright" controls playsinline preload="none" poster="../posters/dental-upright.jpg" src="../media/dental-upright.mp4" aria-label="The new tooth, upright cut"></video></div></div>
 <div class="about">
 <h1>The new tooth</h1>
-<p class="kind">Dental explainer in 3D, <span class="wide">24 seconds</span></p>
+<p class="kind">Dental explainer in 3D, <span class="wide">24 seconds</span><span class="upright">24 seconds</span></p>
 <p class="lead">One back tooth is missing. A post in the bone, a small connector and a new crown make the row complete again.</p>
 <ul><li>It is made for patients, so there is no blood and there are no tools.</li><li>The view opens to show how the three parts sit on each other, then closes for the last look.</li><li>The teeth are shaped after a real mouth scan.</li></ul>
 

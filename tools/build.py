@@ -155,7 +155,7 @@ FILMS = [
         "title": "The new tooth",
         "kind": "Dental explainer in 3D",
         "length": "24 seconds",
-        "upright": None,
+        "upright": "24 seconds",
         "lead": "One back tooth is missing. A post in the bone, a small connector and a new crown make the row complete again.",
         "notes": [
             "It is made for patients, so there is no blood and there are no tools.",
