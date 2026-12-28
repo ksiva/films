@@ -150,7 +150,26 @@ FILMS = [
         "honest": "Sparekin is a made-up app and my own sample, not a client job. The people's heads, the voice and the music are made with AI. The rest is drawn with computer code.",
         "credits": 'Source: <a href="https://www.aarp.org/press/releases/2025-07-24-new-report-reveals-crisis-point-for-americas-63-million-family-caregivers.html">AARP and National Alliance for Caregiving, 2025</a>. Sound effects from Pixabay.',
     },
+    {
+        "id": "dental",
+        "title": "The new tooth",
+        "kind": "Dental explainer in 3D",
+        "length": "24 seconds",
+        "upright": None,
+        "lead": "One back tooth is missing. A post in the bone, a small connector and a new crown make the row complete again.",
+        "notes": [
+            "It is made for patients, so there is no blood and there are no tools.",
+            "The view opens to show how the three parts sit on each other, then closes for the last look.",
+            "The teeth are shaped after a real mouth scan.",
+        ],
+        "honest": "This is my own sample, not a client job. The post, connector and crown are made up and belong to no brand. It is a simplified picture, not medical advice. I made it in 3D in Blender. The music is made with AI.",
+        "credits": 'Tooth shapes from <a href="https://zenodo.org/records/11280343">Tanner et al. (2024)</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, changed. Sound effects from Pixabay.',
+    },
 ]
+
+
+def small(kind: str) -> str:
+    return kind.lower().replace("3d", "3D")
 
 
 def head(title: str, description: str, up: str, share: str, path: str) -> str:
@@ -207,7 +226,7 @@ def tile(film: dict) -> str:
 
 def index() -> str:
     tiles = "\n".join(tile(film) for film in FILMS)
-    text = "Short films for sport, property, travel, apps, software and money, most of them cut wide and upright."
+    text = "Short films for sport, property, travel, apps, software, money and health, most of them cut wide and upright."
     return (
         head("Siva Kumar, short films", text, "", "sports", "")
         + f"""<body class="home">
@@ -222,7 +241,7 @@ def index() -> str:
 </main>
 <footer>
 <button type="button" class="pause" aria-pressed="false">Pause previews</button>
-<p>All eight are my own samples. Three are edited from open-licence footage, five I built from scratch. The music is made with AI, and so are the voices and some of the drawn faces.</p>
+<p>All nine are my own samples. Three are edited from open-licence footage, six I built from scratch. The music is made with AI, and so are the voices and some of the drawn faces.</p>
 <a href="https://ksiva.github.io/portfolio/">More of my work</a>
 </footer>
 </body>
@@ -268,9 +287,9 @@ def film_page(position: int, film: dict) -> str:
     only = "" if has_upright else ' data-only="wide"'
     sync = ' data-separate="true"' if film.get("upright_is_short") else ""
     return (
-        head(f"{film['title']}, {film['kind'].lower()}", film["lead"], "../", film["id"], f"{film['id']}/")
+        head(f"{film['title']}, {small(film['kind'])}", film["lead"], "../", film["id"], f"{film['id']}/")
         + f"""<body class="film"{only}{sync}>
-<nav><a href="../">All films</a>{shape_switch}<a href="../{following["id"]}/">Next<span class="next-name">: {following["kind"].lower()}</span></a></nav>
+<nav><a href="../">All films</a>{shape_switch}<a href="../{following["id"]}/">Next<span class="next-name">: {small(following["kind"])}</span></a></nav>
 <main>
 <div class="stage"><div class="frame" style="view-transition-name:{film["id"]}">{videos}</div></div>
 <div class="about">
