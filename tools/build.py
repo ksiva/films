@@ -166,6 +166,22 @@ FILMS = [
         "credits": 'Source: <a href="https://www.aarp.org/press/releases/2025-07-24-new-report-reveals-crisis-point-for-americas-63-million-family-caregivers.html">AARP and National Alliance for Caregiving, 2025</a>. Sound effects from Pixabay.',
     },
     {
+        "id": "otter-phone",
+        "title": "Lost in the river",
+        "kind": "Talking cartoon",
+        "length": "10 seconds",
+        "upright": None,
+        "lead": "An otter brings a dripping phone to the repair counter. The mole has one question.",
+        "notes": [
+            "The characters hold still, then jump to a new pose on the strong words.",
+            "The mouths change shape with what is being said.",
+            "The music stops dead, so the awkward pause gets the laugh.",
+        ],
+        "captions": True,
+        "honest": "This is my own sample, not a client job. The characters, the background, the voices and the music are made with AI. The eyes, the mouths and the movement are made with computer code.",
+        "credits": "Sound effects from Pixabay.",
+    },
+    {
         "id": "dental",
         "title": "The new tooth",
         "kind": "Dental explainer in 3D",
@@ -241,7 +257,7 @@ def tile(film: dict) -> str:
 
 def index() -> str:
     tiles = "\n".join(tile(film) for film in FILMS)
-    text = "Short films for sport, property, travel, apps, software, money and health, most of them cut wide and upright."
+    text = "Short films for sport, property, travel, apps, software, money and health, and a talking cartoon. Many are cut wide and upright."
     return (
         head("Siva Kumar, short films", text, "", "sports", "")
         + f"""<body class="home">
@@ -256,7 +272,7 @@ def index() -> str:
 </main>
 <footer>
 <button type="button" class="pause" aria-pressed="false">Pause previews</button>
-<p>All ten are my own samples. Three are edited from open-licence footage, seven I built from scratch. The music is made with AI, and so are the voices, some of the drawn faces and the dinner in the app film.</p>
+<p>All eleven are my own samples. Three are edited from open-licence footage, eight I built from scratch. The music is made with AI, and so are the voices, the cartoon animals, some of the drawn faces and the dinner in the app film.</p>
 <a href="https://ksiva.github.io/portfolio/">More of my work</a>
 </footer>
 </body>

@@ -17,11 +17,12 @@ one dinner-app wide 5.3 13.2 1152:648 &
 one app-dashboard wide 17 26 768:432 &
 one finance wide 2 5.1 768:432 &
 one app-explainer wide 24.6 28.3 768:432 &
+one otter-phone wide 4 7.9 1152:648 &
 one dental wide 13.6 14.9 1152:648 &
 one dental upright 13.6 14.9 432:768 &
 one walkthrough wide 10 41 768:432 &
 one walkthrough upright 1 11 432:768 &
 wait
-for f in sports property travel dinner-app app-advert app-dashboard walkthrough finance app-explainer dental; do
+for f in sports property travel dinner-app app-advert app-dashboard walkthrough finance app-explainer otter-phone dental; do
   ff -i posters/$f-wide.jpg -vf "scale=1200:675,crop=1200:630" -q:v 3 posters/$f-share.jpg
 done
