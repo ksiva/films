@@ -52,16 +52,17 @@ video { display: block; width: 100%; height: 100%; object-fit: cover; background
 .tile .label b { font-weight: 650; }
 .tile .label span { white-space: nowrap; }
 .tile a:hover .label b, .tile a:focus-visible .label b { text-decoration: underline; text-underline-offset: 0.2em; }
-/* Thirteen films: five large ones and eight small ones fill seven rows of four. */
+/* Fourteen films: six large ones and eight small ones fill eight rows of four. */
 [data-shape="wide"] .wall { grid-template-columns: repeat(4, 1fr); }
 @media (min-width: 900px) {
   [data-shape="wide"] .tile:first-child { grid-area: 1 / 1 / 3 / 3; }
   [data-shape="wide"] .tile:nth-child(2) { grid-area: 1 / 3 / 3 / 5; }
   [data-shape="wide"] .tile:nth-last-child(2) { grid-area: 3 / 1 / 5 / 3; }
   [data-shape="wide"] .tile:last-child { grid-area: 3 / 3 / 5 / 5; }
+  [data-shape="wide"] .tile:nth-child(3) { grid-area: 5 / 1 / 7 / 3; }
   [data-shape="wide"] .tile:nth-last-child(4) { grid-area: 5 / 3 / 7 / 5; }
-  [data-shape="wide"] :is(.tile:nth-child(-n+2), .tile:nth-last-child(-n+2), .tile:nth-last-child(4)) a { display: flex; flex-direction: column; height: 100%; }
-  [data-shape="wide"] :is(.tile:nth-child(-n+2), .tile:nth-last-child(-n+2), .tile:nth-last-child(4)) .frame { flex: 1; min-height: 0; aspect-ratio: auto; }
+  [data-shape="wide"] :is(.tile:nth-child(-n+3), .tile:nth-last-child(-n+2), .tile:nth-last-child(4)) a { display: flex; flex-direction: column; height: 100%; }
+  [data-shape="wide"] :is(.tile:nth-child(-n+3), .tile:nth-last-child(-n+2), .tile:nth-last-child(4)) .frame { flex: 1; min-height: 0; aspect-ratio: auto; }
 }
 [data-shape="upright"] .wall { grid-template-columns: repeat(6, 1fr); }
 [data-shape="upright"] .tile .frame { aspect-ratio: 9 / 16; }
@@ -85,6 +86,7 @@ footer { font-size: 0.9375rem; }
 .film main { padding: 0 var(--edge); }
 .stage { display: grid; justify-items: center; }
 .stage .frame { --w: min(100%, calc((100svh - 150px) * 16 / 9)); width: var(--w); aspect-ratio: 16 / 9; }
+.stage .frame.four-three { --w: min(100%, calc((100svh - 150px) * 4 / 3)); aspect-ratio: 4 / 3; }
 .stage video { object-fit: contain; }
 .about { max-width: 1240px; margin: 0 auto; padding: 22px 0 0; display: grid; grid-template-columns: 1.1fr 1fr; gap: 6px 56px; align-content: start; }
 .about h1 { font-size: clamp(2rem, 4.4vw, 4rem); font-weight: 700; line-height: 1; letter-spacing: -0.03em; }

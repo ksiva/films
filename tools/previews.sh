@@ -25,6 +25,7 @@ one dental upright 13.6 14.9 432:768 &
 one walkthrough wide 10 41 768:432 &
 one walkthrough upright 1 11 432:768 &
 wait
+# lowsun-film is 4:3: its loop is cut to 16:9 for the front page only, its stills are made by hand (see its commit)
 for f in sports property travel dinner-app app-advert app-dashboard walkthrough finance app-explainer otter-phone never-panic dental ai-presenter; do
   ff -i posters/$f-wide.jpg -vf "scale=1200:675,crop=1200:630" -q:v 3 posters/$f-share.jpg
 done

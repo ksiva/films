@@ -42,6 +42,23 @@ FILMS = [
         "credits": "Sound effects from Pixabay.",
     },
     {
+        "id": "lowsun-film",
+        "title": "Pull the sun down",
+        "kind": "App demo film",
+        "length": "19 seconds",
+        "upright": None,
+        "four_three": True,
+        "lead": "A hand goes through a home lights app: one lamp, one room, a record, and then the whole house goes dark when the sun is pulled down.",
+        "notes": [
+            "The finger lands on the real buttons, and every lamp changes the light in its room.",
+            "Each room has its own colour, so you always know where you are.",
+            "The app is a working web page. You can tap through it yourself.",
+        ],
+        "pair": ("lowsun", "Try the app"),
+        "honest": "Lowsun is a made-up app and my own sample, not a client job. It controls no real lamps. The hand is stock footage, and I put the app and the phone into it with computer code. The rooms are made in 3D in Blender. The music is made with AI.",
+        "credits": 'Hand by <a href="https://www.pexels.com/video/a-person-touching-a-mobile-phone-6612338/">Tima Miroshnichenko</a> on Pexels. Some furniture and textures from Poly Haven. Sound effects from Pixabay.',
+    },
+    {
         "id": "sports",
         "title": "Four shots, four goals",
         "kind": "Sports highlights",
@@ -303,7 +320,7 @@ def index() -> str:
 </main>
 <footer>
 <button type="button" class="pause" aria-pressed="false">Pause previews</button>
-<p>All thirteen are my own samples. Three are edited from open-licence footage, ten I built from scratch. The music is made with AI, and so are the voices, the presenter and her film, the cartoon animals, some of the drawn faces and the dinner in the app film.</p>
+<p>All fourteen are my own samples. Three are edited from open-licence footage, eleven I built myself. The music is made with AI, and so are the voices, the presenter and her film, the cartoon animals, some of the drawn faces and the dinner in the app film.</p>
 <a href="https://ksiva.github.io/portfolio/">More of my work</a>
 </footer>
 </body>
@@ -353,7 +370,7 @@ def film_page(position: int, film: dict) -> str:
         + f"""<body class="film"{only}{sync}>
 <nav><a href="../">All films</a>{shape_switch}<a href="../{following["id"]}/">Next<span class="next-name">: {small(following["kind"])}</span></a></nav>
 <main>
-<div class="stage"><div class="frame" style="view-transition-name:{film["id"]}">{videos}</div></div>
+<div class="stage"><div class="frame{" four-three" if film.get("four_three") else ""}" style="view-transition-name:{film["id"]}">{videos}</div></div>
 <div class="about">
 <h1>{escape(film["title"])}</h1>
 <p class="kind">{film["kind"]}, {lengths}</p>
