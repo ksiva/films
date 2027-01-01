@@ -52,7 +52,7 @@ video { display: block; width: 100%; height: 100%; object-fit: cover; background
 .tile .label b { font-weight: 650; }
 .tile .label span { white-space: nowrap; }
 .tile a:hover .label b, .tile a:focus-visible .label b { text-decoration: underline; text-underline-offset: 0.2em; }
-/* Fourteen films: six large ones and eight small ones fill eight rows of four. */
+/* Fifteen films: seven large ones and eight small ones fill nine rows of four. */
 [data-shape="wide"] .wall { grid-template-columns: repeat(4, 1fr); }
 @media (min-width: 900px) {
   [data-shape="wide"] .tile:first-child { grid-area: 1 / 1 / 3 / 3; }
@@ -60,9 +60,10 @@ video { display: block; width: 100%; height: 100%; object-fit: cover; background
   [data-shape="wide"] .tile:nth-last-child(2) { grid-area: 3 / 1 / 5 / 3; }
   [data-shape="wide"] .tile:last-child { grid-area: 3 / 3 / 5 / 5; }
   [data-shape="wide"] .tile:nth-child(3) { grid-area: 5 / 1 / 7 / 3; }
-  [data-shape="wide"] .tile:nth-last-child(4) { grid-area: 5 / 3 / 7 / 5; }
-  [data-shape="wide"] :is(.tile:nth-child(-n+3), .tile:nth-last-child(-n+2), .tile:nth-last-child(4)) a { display: flex; flex-direction: column; height: 100%; }
-  [data-shape="wide"] :is(.tile:nth-child(-n+3), .tile:nth-last-child(-n+2), .tile:nth-last-child(4)) .frame { flex: 1; min-height: 0; aspect-ratio: auto; }
+  [data-shape="wide"] .tile:nth-child(4) { grid-area: 5 / 3 / 7 / 5; }
+  [data-shape="wide"] .tile:nth-last-child(4) { grid-area: 7 / 1 / 9 / 3; }
+  [data-shape="wide"] :is(.tile:nth-child(-n+4), .tile:nth-last-child(-n+2), .tile:nth-last-child(4)) a { display: flex; flex-direction: column; height: 100%; }
+  [data-shape="wide"] :is(.tile:nth-child(-n+4), .tile:nth-last-child(-n+2), .tile:nth-last-child(4)) .frame { flex: 1; min-height: 0; aspect-ratio: auto; }
 }
 [data-shape="upright"] .wall { grid-template-columns: repeat(6, 1fr); }
 [data-shape="upright"] .tile .frame { aspect-ratio: 9 / 16; }

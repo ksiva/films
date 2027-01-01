@@ -42,6 +42,21 @@ FILMS = [
         "credits": "Sound effects from Pixabay.",
     },
     {
+        "id": "city-flat",
+        "title": "From plan to home",
+        "kind": "Interior film in 3D",
+        "length": "19 seconds",
+        "upright": None,
+        "lead": "A pencil plan draws itself and grows into a furnished city flat. The camera drops into the living room, which changes style four times, then visits the bedroom, the balcony and the kitchen.",
+        "notes": [
+            "The same living room in minimal, warm luxury, bohemian and natural style, each change on the beat.",
+            "The rooms you visit are the ones on the plan, with the same walls, windows and furniture.",
+            "Daylight comes in through the windows, so the cloth and the wood look the way they do in a photo.",
+        ],
+        "honest": "The flat is made up. It is my own sample, not a client job. The rooms and the street outside are made in 3D in Blender. The music is made with AI.",
+        "credits": "Some furniture, plants and textures from Poly Haven. Pictures on the walls from the Cleveland Museum of Art, Open Access. Sound effects from Pixabay and Sonniss.",
+    },
+    {
         "id": "lowsun-film",
         "title": "Pull the sun down",
         "kind": "App demo film",
@@ -305,7 +320,7 @@ def tile(film: dict) -> str:
 
 def index() -> str:
     tiles = "\n".join(tile(film) for film in FILMS)
-    text = "Short films for sport, property, travel, apps, software, money and health, talking cartoons and an AI presenter. Many are cut wide and upright."
+    text = "Short films for sport, property, interiors, travel, apps, software, money and health, talking cartoons and an AI presenter. Many are cut wide and upright."
     return (
         head("Siva Kumar, short films", text, "", "sports", "")
         + f"""<body class="home">
@@ -320,7 +335,7 @@ def index() -> str:
 </main>
 <footer>
 <button type="button" class="pause" aria-pressed="false">Pause previews</button>
-<p>All fourteen are my own samples. Three are edited from open-licence footage, eleven I built myself. The music is made with AI, and so are the voices, the presenter and her film, the cartoon animals, some of the drawn faces and the dinner in the app film.</p>
+<p>All fifteen are my own samples. Three are edited from open-licence footage, twelve I built myself. The music is made with AI, and so are the voices, the presenter and her film, the cartoon animals, some of the drawn faces and the dinner in the app film.</p>
 <a href="https://ksiva.github.io/portfolio/">More of my work</a>
 </footer>
 </body>
