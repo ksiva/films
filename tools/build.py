@@ -26,6 +26,22 @@ FILMS = [
         "credits": "Sound effects from Pixabay and Sonniss.",
     },
     {
+        "id": "ai-presenter",
+        "title": "Nobody filmed this",
+        "kind": "AI presenter film",
+        "length": "65 seconds",
+        "upright": None,
+        "captions": True,
+        "lead": "She has no camera, no studio and no take 41. She tells you what an AI presenter is good for, and when to send a real person instead.",
+        "notes": [
+            "Almost every sentence has its own picture, so it never turns into one long talking head.",
+            "When one line is wrong, only that line is made again. The film shows how.",
+            "She says she is AI, and a label says it too.",
+        ],
+        "honest": "This is my own sample, not a client job. The presenter, the other people, the rooms and the voice are made with AI, and none of them is a real person. The pages, the prints and the camera moves are made with computer code.",
+        "credits": "Sound effects from Pixabay.",
+    },
+    {
         "id": "sports",
         "title": "Four shots, four goals",
         "kind": "Sports highlights",
@@ -215,7 +231,7 @@ FILMS = [
 
 
 def small(kind: str) -> str:
-    return kind.lower().replace("3d", "3D")
+    return kind.lower().replace("3d", "3D").replace("ai presenter", "AI presenter")
 
 
 def head(title: str, description: str, up: str, share: str, path: str) -> str:
@@ -272,7 +288,7 @@ def tile(film: dict) -> str:
 
 def index() -> str:
     tiles = "\n".join(tile(film) for film in FILMS)
-    text = "Short films for sport, property, travel, apps, software, money and health, and talking cartoons. Many are cut wide and upright."
+    text = "Short films for sport, property, travel, apps, software, money and health, talking cartoons and an AI presenter. Many are cut wide and upright."
     return (
         head("Siva Kumar, short films", text, "", "sports", "")
         + f"""<body class="home">
@@ -287,7 +303,7 @@ def index() -> str:
 </main>
 <footer>
 <button type="button" class="pause" aria-pressed="false">Pause previews</button>
-<p>All twelve are my own samples. Three are edited from open-licence footage, nine I built from scratch. The music is made with AI, and so are the voices, the cartoon animals, some of the drawn faces and the dinner in the app film.</p>
+<p>All thirteen are my own samples. Three are edited from open-licence footage, ten I built from scratch. The music is made with AI, and so are the voices, the presenter and her film, the cartoon animals, some of the drawn faces and the dinner in the app film.</p>
 <a href="https://ksiva.github.io/portfolio/">More of my work</a>
 </footer>
 </body>
